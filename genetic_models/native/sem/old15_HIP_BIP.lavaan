@@ -1,0 +1,6 @@
+HIP ~~ x*HIP + xy*BIP + xa*PAIN
+BIP ~~ y*BIP + ya*PAIN
+PAIN ~~ a*PAIN
+raw := xy/sqrt(x*y)
+mixed := (xy-xa*ya/a)/sqrt((x-xa^2/a)*(y-ya^2/a))
+shift := mixed-raw

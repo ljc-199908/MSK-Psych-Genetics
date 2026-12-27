@@ -1,0 +1,12 @@
+MSKdg ~~ x*MSKdg + xy*F2 + xa*MIXED
+F2 ~~ y*F2 + ya*MIXED
+MIXED ~~ a*MIXED
+MSKdg ~~ xb*MCP
+F2 ~~ yb*MCP
+MIXED ~~ ab*MCP
+MCP ~~ b*MCP
+raw := xy/sqrt(x*y)
+mixed := (xy-xa*ya/a)/sqrt((x-xa^2/a)*(y-ya^2/a))
+shift := mixed-raw
+mcp := (xy-xb*yb/b)/sqrt((x-xb^2/b)*(y-yb^2/b))
+change := mcp-mixed

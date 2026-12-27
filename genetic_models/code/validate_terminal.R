@@ -1,0 +1,17 @@
+options(digits=14)
+read=function(file)read.delim(file,comment.char="",na.strings=c("","NA"),check.names=FALSE)
+v=read('native/local/regions.tsv');u=read('native/local/uni.tsv');z=read('native/cortex84.tsv')
+stopifnot(all(table(v$LOC)==12),all(table(u$LOC)==7),all(table(v$msk,v$psych)==2495),all(table(z$trait,z$annotation)==1),nrow(z)==84)
+for(k in c('msk','psych')){
+ m=match(paste(v$LOC,v[[k]]),paste(u$LOC,u$trait))
+ stopifnot(!anyNA(m),identical(u$p[m],if(k=='msk')v$p1 else v$p2))
+}
+i=is.finite(v$p)
+stopifnot(all(v$p1[i]<.05/2495 & v$p2[i]<.05/2495),all(v$p[i]>=0&v$p[i]<=1),all(is.finite(v$rho[i])),all(abs(v$rho[i])<=1),isTRUE(all.equal(v$q[i],stats::p.adjust(v$p[i],"BH"),tolerance=1e-11)),all(is.finite(z$se)&z$se>0),isTRUE(all.equal(z$BH84,stats::p.adjust(z$p_positive,'BH',n=84),tolerance=1e-11)))
+print(table(v$status));print(table(u$reason,useNA='ifany'))
+r=aggregate(data.frame(planned=rep(1,nrow(v)),unavailable=v$status=="unavailable",screen_failed=v$status=="screen_failed",tested=i,not_significant=i & v$q>=.05,significant=i&v$q<.05,positive=i&v$q<.05&v$rho>0,negative=i&v$q<.05&v$rho<0,at_limit=i&abs(v$rho)==1,significant_at_limit=i&abs(v$rho)==1&v$q<.05,missing_ci=i&(!is.finite(v$lower)|!is.finite(v$upper))),list(msk=v$msk,psych=v$psych),sum)
+print(r);write.table(r,'tables/LAVA_factor_summary.tsv',sep='\t',row.names=FALSE,quote=FALSE)
+print(length(unique(v$LOC[i&v$q<.05])))
+print(table(z$annotation,z$BH84<.05))
+b=read('tables/Cortex_old_vs_new.tsv');print(table(b$status_old,b$BH84<.05));print(max(abs(b$tau_old-b$tau_new),na.rm=T));print(max(abs(b$tau_se-b$se),na.rm=T));print(table(b$tau_q_BH84<.05,b$BH84<.05,useNA="ifany"))
+print(subset(z,trait %in% c("KNEE_OA","HIP_OA","MDD_noUKBB","PAIN") & annotation=="rfx4__enhancers",select=c(trait,tau,se,BH84)))

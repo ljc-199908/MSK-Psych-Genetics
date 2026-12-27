@@ -1,0 +1,13 @@
+MSK_MSKai ~~ a*MSK_MSKai + ab*MSK_MSKbm + ac*MSK_MSKdg
+MSK_MSKbm ~~ b*MSK_MSKbm + bc*MSK_MSKdg
+MSK_MSKdg ~~ c*MSK_MSKdg
+PSYCH_F5_SubstanceUse ~~ e*PSYCH_F5_SubstanceUse
+MSK_MSKai ~~ ax*PSYCH_F5_SubstanceUse
+MSK_MSKbm ~~ bx*PSYCH_F5_SubstanceUse
+MSK_MSKdg ~~ cx*PSYCH_F5_SubstanceUse
+ai := ax/sqrt(a*e)
+bm := bx/sqrt(b*e)
+dg := cx/sqrt(c*e)
+aiBM := ai-bm
+aiDG := ai-dg
+bmDG := bm-dg

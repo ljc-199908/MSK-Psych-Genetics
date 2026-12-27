@@ -1,0 +1,9 @@
+Dx =~ 1*KNEE + HIP + DISC + SPONDYLOSIS
+Dx ~~ x*Dx + xy*F4 + xa*MIXED + xb*MCP
+F4 ~~ y*F4 + ya*MIXED + yb*MCP
+MIXED ~~ a*MIXED + ab*MCP
+MCP ~~ b*MCP
+raw := xy/sqrt(x*y)
+mixed := (xy-xa*ya/a)/sqrt((x-xa^2/a)*(y-ya^2/a))
+mcp := (xy-xb*yb/b)/sqrt((x-xb^2/b)*(y-yb^2/b))
+change := mcp-mixed

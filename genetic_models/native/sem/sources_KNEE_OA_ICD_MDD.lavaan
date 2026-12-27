@@ -1,0 +1,12 @@
+KNEE_OA ~~ x*KNEE_OA + xy*ICD_MDD + xa*MIXED
+ICD_MDD ~~ y*ICD_MDD + ya*MIXED
+MIXED ~~ a*MIXED
+KNEE_OA ~~ xb*MCP
+ICD_MDD ~~ yb*MCP
+MIXED ~~ ab*MCP
+MCP ~~ b*MCP
+raw := xy/sqrt(x*y)
+mixed := (xy-xa*ya/a)/sqrt((x-xa^2/a)*(y-ya^2/a))
+shift := mixed-raw
+mcp := (xy-xb*yb/b)/sqrt((x-xb^2/b)*(y-yb^2/b))
+change := mcp-mixed

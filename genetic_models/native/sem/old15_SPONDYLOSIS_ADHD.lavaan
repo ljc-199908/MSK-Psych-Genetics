@@ -1,0 +1,6 @@
+SPONDYLOSIS ~~ x*SPONDYLOSIS + xy*ADHD + xa*PAIN
+ADHD ~~ y*ADHD + ya*PAIN
+PAIN ~~ a*PAIN
+raw := xy/sqrt(x*y)
+mixed := (xy-xa*ya/a)/sqrt((x-xa^2/a)*(y-ya^2/a))
+shift := mixed-raw

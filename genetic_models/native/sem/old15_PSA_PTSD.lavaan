@@ -1,0 +1,6 @@
+PSA ~~ x*PSA + xy*PTSD + xa*PAIN
+PTSD ~~ y*PTSD + ya*PAIN
+PAIN ~~ a*PAIN
+raw := xy/sqrt(x*y)
+mixed := (xy-xa*ya/a)/sqrt((x-xa^2/a)*(y-ya^2/a))
+shift := mixed-raw

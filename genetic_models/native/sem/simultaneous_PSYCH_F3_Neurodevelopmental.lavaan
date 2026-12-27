@@ -1,0 +1,13 @@
+MSK_MSKai ~~ a*MSK_MSKai + ab*MSK_MSKbm + ac*MSK_MSKdg
+MSK_MSKbm ~~ b*MSK_MSKbm + bc*MSK_MSKdg
+MSK_MSKdg ~~ c*MSK_MSKdg
+PSYCH_F3_Neurodevelopmental ~~ e*PSYCH_F3_Neurodevelopmental
+PSYCH_F3_Neurodevelopmental ~ pa*MSK_MSKai + pb*MSK_MSKbm + pc*MSK_MSKdg
+total := e+pa^2*a+pb^2*b+pc^2*c+2*pa*pb*ab+2*pa*pc*ac+2*pb*pc*bc
+ai := pa*sqrt(a/total)
+bm := pb*sqrt(b/total)
+dg := pc*sqrt(c/total)
+residual := e/total
+aiBM := ab/sqrt(a*b)
+aiDG := ac/sqrt(a*c)
+bmDG := bc/sqrt(b*c)
